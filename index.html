@@ -1,9 +1,24 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>آرامِ یاد</title>
+<title>Aram-e Yad · Memorial services</title>
+<meta name="description" content="Plan a memorial service in one place: venue, catering, flowers, and an online announcement. Interactive design sample.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aram-e Yad · Memorial services">
+<meta property="og:description" content="Plan a memorial service in one place: venue, catering, flowers, and an online announcement. Interactive design sample.">
+<meta property="og:image" content="https://adelehshafi.github.io/aram-yad-demo/docs/home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* English by default; Persian with ?lang=fa or the language button. */
+(function () {
+  var l = 'en', q = new URLSearchParams(location.search).get('lang');
+  try { if (localStorage.getItem('aram-lang') === 'fa') l = 'fa'; } catch (e) { /* storage blocked */ }
+  if (q === 'fa' || q === 'en') l = q;
+  document.documentElement.lang = l; document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr';
+})();
+</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +50,15 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.85;direction:rtl;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.85;overflow-x:hidden}
+html[lang="en"]{--f-body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--f-verse:Georgia,"Times New Roman",serif}
+html[lang="en"] body{line-height:1.65}
+html[lang="en"] .obit .verse{font-style:italic;line-height:1.7}
+html[lang="en"] h1{line-height:1.15;letter-spacing:-.02em}
+html[lang="en"] :is(h2,h3){line-height:1.3}
+[dir="rtl"] #qPhone{text-align:right}
+.logo{white-space:nowrap}
+.lang-btn{height:40px;padding:0 .9rem;font-size:.85rem}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(38rem 30rem at 85% 8%,var(--orb-1),transparent 70%),
              radial-gradient(34rem 28rem at 8% 40%,var(--orb-2),transparent 70%),
@@ -67,7 +90,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-block
 /* hero */
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding-block:3.5rem 2.5rem}
 .hero h1{font-size:clamp(1.9rem,4.2vw,3.1rem);font-weight:800;margin-block:.8rem 1.1rem}
-.hero h1 span{color:var(--gold)}
+.hero h1 em{color:var(--gold);font-style:normal}
 .hero .lead{font-size:1.06rem;color:var(--muted);max-width:34rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
 .trust{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.2rem;font-size:.88rem;color:var(--muted)}
@@ -94,7 +117,7 @@ section{padding-block:3.2rem}
 .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .pack{padding:1.7rem;display:flex;flex-direction:column;gap:1.1rem;position:relative}
 .pack.featured{border-color:var(--gold);background:linear-gradient(160deg,var(--gold-soft),var(--glass) 55%)}
-.badge{position:absolute;top:-12px;left:1.4rem;background:var(--gold);color:var(--on-gold);font-size:.75rem;font-weight:700;padding:.2rem .8rem;border-radius:999px}
+.badge{position:absolute;top:-12px;inset-inline-end:1.4rem;background:var(--gold);color:var(--on-gold);font-size:.75rem;font-weight:700;padding:.2rem .8rem;border-radius:999px}
 .pack h3{font-size:1.25rem}
 .price{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}
 .price small{font-size:.85rem;font-weight:400;color:var(--muted)}
@@ -156,7 +179,7 @@ footer{padding-block:2.5rem 3rem}
   .hero{padding-block:2rem}
 }
 @media (max-width:520px){
-  .phone{display:none}
+  .phone,.nav-cta .btn-gold{display:none}
   .row2{grid-template-columns:1fr}
   .nav{padding-inline:1rem .5rem}
 }
@@ -167,23 +190,24 @@ footer{padding-block:2.5rem 3rem}
 
 <header>
   <div class="wrap">
-    <nav class="nav glass" aria-label="منوی اصلی">
-      <a class="logo" href="#top" aria-label="آرامِ یاد">
+    <nav class="nav glass" aria-label="Main menu" data-fa-aria-label="منوی اصلی">
+      <a class="logo" href="#top" aria-label="Aram-e Yad" data-fa-aria-label="آرامِ یاد">
         <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" stroke="currentColor" stroke-opacity=".25"/><path d="M16 7c2.6 3 3.4 5.2 3.4 7.2A3.4 3.4 0 0 1 16 17.6a3.4 3.4 0 0 1-3.4-3.4C12.6 12.2 13.4 10 16 7Z" fill="var(--gold)"/><rect x="13.6" y="18.6" width="4.8" height="7" rx="1.4" fill="currentColor" fill-opacity=".7"/></svg>
-        آرامِ یاد
+        <tr-text data-fa="آرامِ یاد">Aram-e Yad</tr-text>
       </a>
       <div class="links">
-        <a href="#packages">پکیج‌ها</a>
-        <a href="#addons">خدمات تکمیلی</a>
-        <a href="#obituary">اعلامیه آنلاین</a>
-        <a href="#faq">سؤالات متداول</a>
+        <a href="#packages" data-fa="پکیج‌ها">Packages</a>
+        <a href="#addons" data-fa="خدمات تکمیلی">Extra services</a>
+        <a href="#obituary" data-fa="اعلامیه آنلاین">Online announcement</a>
+        <a href="#faq" data-fa="سؤالات متداول">FAQ</a>
       </div>
       <div class="nav-cta">
-        <span class="phone">۰۲۱-۸۸ ۰۰ ۱۲ ۳۴</span>
-        <button class="btn theme-btn" id="themeBtn" type="button" aria-label="تغییر حالت روشن و تیره">
+        <span class="phone" data-fa="۰۲۱-۸۸ ۰۰ ۱۲ ۳۴">+98 21 8800 1234</span>
+        <button class="btn lang-btn" id="langBtn" type="button" lang="fa">فارسی</button>
+        <button class="btn theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark" data-fa-aria-label="تغییر حالت روشن و تیره">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
         </button>
-        <a class="btn btn-gold" href="#quick">مشاوره رایگان</a>
+        <a class="btn btn-gold" href="#quick" data-fa="مشاوره رایگان">Free consultation</a>
       </div>
     </nav>
   </div>
@@ -193,164 +217,164 @@ footer{padding-block:2.5rem 3rem}
   <div class="wrap">
     <section class="hero" aria-labelledby="h1">
       <div>
-        <span class="eyebrow">برگزاری مراسم ترحیم در تهران</span>
-        <h1 id="h1">مراسمی آرام و درخور عزیزتان، <span>بی‌دغدغه برای شما</span></h1>
-        <p class="lead">از رزرو مسجد یا تالار تا پذیرایی، تاج گل و اعلامیه، همه را یکجا هماهنگ می‌کنیم تا شما فقط کنار خانواده باشید. پکیج را انتخاب کنید؛ بقیه با ما.</p>
+        <span class="eyebrow" data-fa="برگزاری مراسم ترحیم در تهران">Memorial services in Tehran</span>
+        <h1 id="h1"><tr-text data-fa="مراسمی آرام و درخور عزیزتان،">A calm, dignified farewell for your loved one,</tr-text> <em data-fa="بی‌دغدغه برای شما">with every detail taken care of</em></h1>
+        <p class="lead" data-fa="از رزرو مسجد یا تالار تا پذیرایی، تاج گل و اعلامیه، همه را یکجا هماهنگ می‌کنیم تا شما فقط کنار خانواده باشید. پکیج را انتخاب کنید؛ بقیه با ما.">From booking a mosque or hall to catering, flowers, and announcements, we arrange everything in one place so you can focus on being with your family. Choose a package, and we will take care of the rest.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#packages">مشاهده پکیج‌ها و قیمت‌ها</a>
-          <a class="btn" href="#obituary">ساخت اعلامیه آنلاین</a>
+          <a class="btn btn-gold" href="#packages" data-fa="مشاهده پکیج‌ها و قیمت‌ها">See packages and prices</a>
+          <a class="btn" href="#obituary" data-fa="ساخت اعلامیه آنلاین">Create an online announcement</a>
         </div>
         <div class="trust">
-          <div><b>۲۴ ساعته</b>پاسخ‌گویی، حتی روزهای تعطیل</div>
-          <div><b>زیر ۳ ساعت</b>هماهنگی کامل مراسم</div>
-          <div><b>پرداخت امن</b>آنلاین یا پس از هماهنگی</div>
+          <div><b data-fa="۲۴ ساعته">24 hours a day</b><tr-text data-fa="پاسخ‌گویی، حتی روزهای تعطیل">Someone to talk to, even on holidays</tr-text></div>
+          <div><b data-fa="زیر ۳ ساعت">Under 3 hours</b><tr-text data-fa="هماهنگی کامل مراسم">To arrange the entire service</tr-text></div>
+          <div><b data-fa="پرداخت امن">Secure payment</b><tr-text data-fa="آنلاین یا پس از هماهنگی">Online or after confirmation</tr-text></div>
         </div>
       </div>
 
       <div class="quick glass" id="quick">
-        <h3>درخواست سریع</h3>
-        <p class="muted" style="font-size:.9rem">مشخصات مراسم را بنویسید؛ کارشناس ما در کمتر از ۱۵ دقیقه تماس می‌گیرد.</p>
+        <h3 data-fa="درخواست سریع">Quick request</h3>
+        <p class="muted" style="font-size:.9rem" data-fa="مشخصات مراسم را بنویسید؛ کارشناس ما در کمتر از ۱۵ دقیقه تماس می‌گیرد.">Tell us about the service, and a coordinator will call you within 15 minutes.</p>
         <form id="quickForm" novalidate>
           <div class="row2">
-            <div class="field"><label for="qDate">تاریخ مراسم</label><input id="qDate" type="text" value="۱۴۰۵/۰۹/۰۶" inputmode="numeric"></div>
-            <div class="field"><label for="qTime">ساعت</label>
-              <select id="qTime"><option>۱۴ تا ۱۶</option><option selected>۱۵ تا ۱۷</option><option>۱۶ تا ۱۸</option><option>بعد از نماز مغرب</option></select></div>
+            <div class="field"><label for="qDate" data-fa="تاریخ مراسم">Date of service</label><input id="qDate" type="text" value="" inputmode="numeric"></div>
+            <div class="field"><label for="qTime" data-fa="ساعت">Time</label>
+              <select id="qTime"><option data-fa="۱۴ تا ۱۶">2 to 4 PM</option><option selected data-fa="۱۵ تا ۱۷">3 to 5 PM</option><option data-fa="۱۶ تا ۱۸">4 to 6 PM</option><option data-fa="بعد از نماز مغرب">After sunset prayer</option></select></div>
           </div>
           <div class="row2">
-            <div class="field"><label for="qPlace">محل برگزاری</label>
-              <select id="qPlace"><option>مسجد</option><option>تالار</option><option>منزل</option></select></div>
-            <div class="field"><label for="qGuests">تعداد تقریبی مهمان</label>
-              <select id="qGuests"><option>تا ۱۰۰ نفر</option><option selected>۱۰۰ تا ۲۰۰ نفر</option><option>۲۰۰ تا ۴۰۰ نفر</option><option>بیش از ۴۰۰ نفر</option></select></div>
+            <div class="field"><label for="qPlace" data-fa="محل برگزاری">Venue</label>
+              <select id="qPlace"><option data-fa="مسجد">Mosque</option><option data-fa="تالار">Hall</option><option data-fa="منزل">Home</option></select></div>
+            <div class="field"><label for="qGuests" data-fa="تعداد تقریبی مهمان">Approximate guests</label>
+              <select id="qGuests"><option data-fa="تا ۱۰۰ نفر">Up to 100</option><option selected data-fa="۱۰۰ تا ۲۰۰ نفر">100 to 200</option><option data-fa="۲۰۰ تا ۴۰۰ نفر">200 to 400</option><option data-fa="بیش از ۴۰۰ نفر">More than 400</option></select></div>
           </div>
-          <div class="field"><label for="qPhone">شماره تماس</label><input id="qPhone" type="tel" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" dir="ltr" style="text-align:right"></div>
-          <button class="btn btn-gold" type="submit">دریافت پیش‌فاکتور رایگان</button>
-          <p class="done" id="quickDone" role="status">درخواست شما ثبت شد. به‌زودی با شما تماس می‌گیریم.</p>
-          <p class="note">بدون نیاز به ثبت‌نام · اطلاعات شما محرمانه می‌ماند</p>
+          <div class="field"><label for="qPhone" data-fa="شماره تماس">Phone number</label><input id="qPhone" type="tel" placeholder="+1 212 555 0100" data-fa-placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" dir="ltr"></div>
+          <button class="btn btn-gold" type="submit" data-fa="دریافت پیش‌فاکتور رایگان">Get a free quote</button>
+          <p class="done" id="quickDone" role="status" data-fa="درخواست شما ثبت شد. به‌زودی با شما تماس می‌گیریم.">Your request has been received. We will call you shortly.</p>
+          <p class="note" data-fa="بدون نیاز به ثبت‌نام · اطلاعات شما محرمانه می‌ماند">No sign-up needed · Your details stay private</p>
         </form>
       </div>
     </section>
 
     <section id="packages" aria-labelledby="pk">
       <div class="sec-head">
-        <div><span class="eyebrow">پکیج‌های ترحیم</span><h2 id="pk">یک انتخاب، همه‌چیز هماهنگ</h2></div>
-        <div class="seg glass" role="group" aria-label="محل برگزاری">
-          <button type="button" data-venue="mosque" aria-pressed="true">مسجد</button>
-          <button type="button" data-venue="hall" aria-pressed="false">تالار</button>
+        <div><span class="eyebrow" data-fa="پکیج‌های ترحیم">Memorial packages</span><h2 id="pk" data-fa="یک انتخاب، همه‌چیز هماهنگ">One choice, everything arranged</h2></div>
+        <div class="seg glass" role="group" aria-label="Venue" data-fa-aria-label="محل برگزاری">
+          <button type="button" data-venue="mosque" aria-pressed="true" data-fa="مسجد">Mosque</button>
+          <button type="button" data-venue="hall" aria-pressed="false" data-fa="تالار">Hall</button>
         </div>
       </div>
       <div class="packs">
         <article class="pack glass">
-          <h3>پکیج آرام</h3>
-          <p class="muted" style="font-size:.92rem">برای مراسم‌های خانوادگی و کم‌جمعیت</p>
-          <div class="price" data-mosque="28" data-hall="39">۲۸ <small>میلیون تومان</small></div>
+          <h3 data-fa="پکیج آرام">Aram package</h3>
+          <p class="muted" style="font-size:.92rem" data-fa="برای مراسم‌های خانوادگی و کم‌جمعیت">For small family services</p>
+          <div class="price" data-mosque="28" data-hall="39" data-usd-mosque="480" data-usd-hall="690">$480</div>
           <ul>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>رزرو مسجد یا تالار تا ۱۰۰ نفر</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>پذیرایی خرما، حلوا و چای</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>قاری قرآن</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>اعلامیه آنلاین اختصاصی</li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="رزرو مسجد یا تالار تا ۱۰۰ نفر">Mosque or hall for up to 100 guests</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="پذیرایی خرما، حلوا و چای">Dates, halva, and tea</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="قاری قرآن">Quran reciter</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="اعلامیه آنلاین اختصاصی">Personal online announcement</tr-text></li>
           </ul>
-          <a class="btn" href="#quick">انتخاب پکیج</a>
+          <a class="btn" href="#quick" data-fa="انتخاب پکیج">Choose a package</a>
         </article>
         <article class="pack glass featured">
-          <span class="badge">پرانتخاب‌ترین</span>
-          <h3>پکیج یاد</h3>
-          <p class="muted" style="font-size:.92rem">کامل‌ترین هماهنگی برای اغلب خانواده‌ها</p>
-          <div class="price" data-mosque="54" data-hall="72">۵۴ <small>میلیون تومان</small></div>
+          <span class="badge" data-fa="پرانتخاب‌ترین">Most popular</span>
+          <h3 data-fa="پکیج یاد">Yad package</h3>
+          <p class="muted" style="font-size:.92rem" data-fa="کامل‌ترین هماهنگی برای اغلب خانواده‌ها">Everything most families need</p>
+          <div class="price" data-mosque="54" data-hall="72" data-usd-mosque="950" data-usd-hall="1290">$950</div>
           <ul>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>رزرو مسجد یا تالار تا ۲۵۰ نفر</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>پذیرایی کامل به‌همراه میوه</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>قاری و مداح</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>دو تاج گل و بنر ورودی</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>اعلامیه چاپی و آنلاین</li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="رزرو مسجد یا تالار تا ۲۵۰ نفر">Mosque or hall for up to 250 guests</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="پذیرایی کامل به‌همراه میوه">Full catering with fresh fruit</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="قاری و مداح">Quran reciter and eulogist</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="دو تاج گل و بنر ورودی">Two flower wreaths and an entrance banner</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="اعلامیه چاپی و آنلاین">Printed and online announcement</tr-text></li>
           </ul>
-          <a class="btn btn-gold" href="#quick">انتخاب پکیج</a>
+          <a class="btn btn-gold" href="#quick" data-fa="انتخاب پکیج">Choose a package</a>
         </article>
         <article class="pack glass">
-          <h3>پکیج ماندگار</h3>
-          <p class="muted" style="font-size:.92rem">برای مراسم‌های رسمی و پرجمعیت</p>
-          <div class="price" data-mosque="95" data-hall="128">۹۵ <small>میلیون تومان</small></div>
+          <h3 data-fa="پکیج ماندگار">Mandegar package</h3>
+          <p class="muted" style="font-size:.92rem" data-fa="برای مراسم‌های رسمی و پرجمعیت">For large, formal services</p>
+          <div class="price" data-mosque="95" data-hall="128" data-usd-mosque="1680" data-usd-hall="2250">$1,680</div>
           <ul>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>رزرو مسجد یا تالار تا ۵۰۰ نفر</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>پذیرایی کامل و شام</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>قاری، مداح و سخنران</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>آرایش گل سالن و چهار تاج گل</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>فیلم‌برداری و عکاسی</li>
-            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg>مسئول تشریفات در مراسم</li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="رزرو مسجد یا تالار تا ۵۰۰ نفر">Mosque or hall for up to 500 guests</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="پذیرایی کامل و شام">Full catering and dinner</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="قاری، مداح و سخنران">Quran reciter, eulogist, and speaker</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="آرایش گل سالن و چهار تاج گل">Floral hall design and four wreaths</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="فیلم‌برداری و عکاسی">Photography and videography</tr-text></li>
+            <li><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="4"/></svg><tr-text data-fa="مسئول تشریفات در مراسم">On-site host for the service</tr-text></li>
           </ul>
-          <a class="btn" href="#quick">انتخاب پکیج</a>
+          <a class="btn" href="#quick" data-fa="انتخاب پکیج">Choose a package</a>
         </article>
       </div>
-      <p class="fineprint">قیمت‌ها نمونه است و پس از هماهنگی نهایی می‌شود.</p>
+      <p class="fineprint" data-fa="قیمت‌ها نمونه است و پس از هماهنگی نهایی می‌شود.">Sample prices. Final pricing is confirmed after your consultation.</p>
     </section>
 
     <section id="addons" aria-labelledby="ad">
       <div class="sec-head">
-        <div><span class="eyebrow">خدمات تکمیلی</span><h2 id="ad">هر چیزی که لازم دارید، اضافه کنید</h2></div>
-        <p class="muted">انتخاب کنید تا هزینه تقریبی را همین‌جا ببینید.</p>
+        <div><span class="eyebrow" data-fa="خدمات تکمیلی">Extra services</span><h2 id="ad" data-fa="هر چیزی که لازم دارید، اضافه کنید">Add whatever you need</h2></div>
+        <p class="muted" data-fa="انتخاب کنید تا هزینه تقریبی را همین‌جا ببینید.">Select services to see an estimated cost.</p>
       </div>
       <div class="addons" id="addonList">
-        <label class="addon"><div><div class="t">تاج گل</div><div class="p" data-price="4.5">۴٫۵ میلیون تومان</div></div><input type="checkbox" id="a1"></label>
-        <label class="addon"><div><div class="t">شام برای مهمانان</div><div class="p" data-price="18">۱۸ میلیون تومان</div></div><input type="checkbox" id="a2"></label>
-        <label class="addon"><div><div class="t">مداح</div><div class="p" data-price="6">۶ میلیون تومان</div></div><input type="checkbox" id="a3"></label>
-        <label class="addon"><div><div class="t">بنر و اعلامیه چاپی</div><div class="p" data-price="2.8">۲٫۸ میلیون تومان</div></div><input type="checkbox" id="a4"></label>
-        <label class="addon"><div><div class="t">فیلم‌برداری</div><div class="p" data-price="7">۷ میلیون تومان</div></div><input type="checkbox" id="a5"></label>
-        <label class="addon"><div><div class="t">سرویس ایاب‌وذهاب</div><div class="p" data-price="5">۵ میلیون تومان</div></div><input type="checkbox" id="a6"></label>
+        <label class="addon"><div><div class="t" data-fa="تاج گل">Flower wreath</div><div class="p" data-price="4.5" data-usd="80">$80</div></div><input type="checkbox" id="a1"></label>
+        <label class="addon"><div><div class="t" data-fa="شام برای مهمانان">Dinner for guests</div><div class="p" data-price="18" data-usd="320">$320</div></div><input type="checkbox" id="a2"></label>
+        <label class="addon"><div><div class="t" data-fa="مداح">Eulogist</div><div class="p" data-price="6" data-usd="110">$110</div></div><input type="checkbox" id="a3"></label>
+        <label class="addon"><div><div class="t" data-fa="بنر و اعلامیه چاپی">Banner and printed announcements</div><div class="p" data-price="2.8" data-usd="50">$50</div></div><input type="checkbox" id="a4"></label>
+        <label class="addon"><div><div class="t" data-fa="فیلم‌برداری">Videography</div><div class="p" data-price="7" data-usd="125">$125</div></div><input type="checkbox" id="a5"></label>
+        <label class="addon"><div><div class="t" data-fa="سرویس ایاب‌وذهاب">Guest transportation</div><div class="p" data-price="5" data-usd="90">$90</div></div><input type="checkbox" id="a6"></label>
       </div>
       <div class="total glass">
-        <span class="muted">جمع خدمات تکمیلی انتخاب‌شده</span>
-        <b id="addonTotal">۰ تومان</b>
+        <span class="muted" data-fa="جمع خدمات تکمیلی انتخاب‌شده">Total for selected extras</span>
+        <b id="addonTotal">$0</b>
       </div>
     </section>
 
     <section id="obituary" aria-labelledby="ob">
       <div class="obit-grid">
         <div>
-          <span class="eyebrow">اعلامیه ترحیم آنلاین</span>
-          <h2 id="ob" style="font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;margin-top:.3rem">خبر را با یک لینک به همه برسانید</h2>
-          <p class="muted" style="margin-top:1rem;max-width:32rem">نام، زمان و نشانی مراسم را وارد کنید تا اعلامیه‌ای آراسته بسازیم. لینکش را در پیام‌رسان‌ها بفرستید؛ مسیریابی و ارسال پیام تسلیت هم داخل همان صفحه است.</p>
+          <span class="eyebrow" data-fa="اعلامیه ترحیم آنلاین">Online memorial announcement</span>
+          <h2 id="ob" style="font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;margin-top:.3rem" data-fa="خبر را با یک لینک به همه برسانید">Let everyone know with one link</h2>
+          <p class="muted" style="margin-top:1rem;max-width:32rem" data-fa="نام، زمان و نشانی مراسم را وارد کنید تا اعلامیه‌ای آراسته بسازیم. لینکش را در پیام‌رسان‌ها بفرستید؛ مسیریابی و ارسال پیام تسلیت هم داخل همان صفحه است.">Enter the name, time, and address, and we will create an elegant announcement. Share the link in any messaging app. Guests can get directions and leave condolences on the same page.</p>
           <ul class="checks">
-            <li><i>✓</i><span>آماده در کمتر از ۱۰ دقیقه، بدون هزینه اضافه در همه پکیج‌ها</span></li>
-            <li><i>✓</i><span>دکمه مسیریابی به محل مراسم</span></li>
-            <li><i>✓</i><span>دفتر یادبود برای ثبت پیام‌های تسلیت</span></li>
+            <li><i>✓</i><span data-fa="آماده در کمتر از ۱۰ دقیقه، بدون هزینه اضافه در همه پکیج‌ها">Ready in under 10 minutes, included in every package</span></li>
+            <li><i>✓</i><span data-fa="دکمه مسیریابی به محل مراسم">One-tap directions to the venue</span></li>
+            <li><i>✓</i><span data-fa="دفتر یادبود برای ثبت پیام‌های تسلیت">A guest book for messages of condolence</span></li>
           </ul>
           <div class="hero-actions">
-            <button class="btn btn-gold" type="button" id="copyBtn">کپی لینک نمونه</button>
+            <button class="btn btn-gold" type="button" id="copyBtn" data-fa="کپی لینک نمونه">Copy sample link</button>
             <span class="muted" id="copyMsg" role="status" style="align-self:center;font-size:.88rem"></span>
           </div>
         </div>
-        <article class="obit glass" aria-label="نمونه اعلامیه">
+        <article class="obit glass" aria-label="Sample announcement" data-fa-aria-label="نمونه اعلامیه">
           <svg class="candle" viewBox="0 0 34 52" aria-hidden="true">
             <path class="flame" d="M17 2c4 5 5.5 8.5 5.5 11.5A5.5 5.5 0 0 1 17 19a5.5 5.5 0 0 1-5.5-5.5C11.5 10.5 13 7 17 2Z" fill="var(--gold)"/>
             <rect x="11" y="22" width="12" height="28" rx="3" fill="var(--fg)" fill-opacity=".75"/>
           </svg>
-          <p class="verse">یادش گرامی و راهش پر رهرو باد</p>
-          <p class="muted" style="font-size:.9rem">با نهایت تأسف درگذشت</p>
-          <p class="name">شادروان حاج محمود رحیمی</p>
-          <p class="muted" style="font-size:.9rem">را به اطلاع دوستان و آشنایان می‌رسانیم.</p>
+          <p class="verse" data-fa="یادش گرامی و راهش پر رهرو باد">Forever loved, forever remembered</p>
+          <p class="muted" style="font-size:.9rem" data-fa="با نهایت تأسف درگذشت">It is with deep sadness that we announce the passing of</p>
+          <p class="name" data-fa="شادروان حاج محمود رحیمی">Mahmoud Rahimi</p>
+          <p class="muted" style="font-size:.9rem" data-fa="را به اطلاع دوستان و آشنایان می‌رسانیم.">Family and friends are invited to attend the service.</p>
           <div class="meta">
-            <span>پنجشنبه ۶ آذر ۱۴۰۵ · ساعت ۱۵ تا ۱۷</span>
-            <span>مسجد امام صادق، خیابان ولیعصر، تهران</span>
+            <span data-fa="پنجشنبه ۶ آذر ۱۴۰۵ · ساعت ۱۵ تا ۱۷">Thursday, November 26, 2026 · 3 to 5 PM</span>
+            <span data-fa="مسجد امام صادق، خیابان ولیعصر، تهران">Imam Sadegh Mosque, Valiasr Street, Tehran</span>
           </div>
         </article>
       </div>
     </section>
 
     <section aria-labelledby="st">
-      <div class="sec-head"><div><span class="eyebrow">مراحل کار</span><h2 id="st">در سه قدم، همه‌چیز آماده است</h2></div></div>
+      <div class="sec-head"><div><span class="eyebrow" data-fa="مراحل کار">How it works</span><h2 id="st" data-fa="در سه قدم، همه‌چیز آماده است">Everything arranged in three steps</h2></div></div>
       <div class="steps">
-        <div class="step glass"><span class="n">قدم ۱</span><h3>انتخاب پکیج</h3><p>پکیج و خدمات تکمیلی را آنلاین انتخاب کنید یا با ما تماس بگیرید.</p></div>
-        <div class="step glass"><span class="n">قدم ۲</span><h3>هماهنگی با کارشناس</h3><p>کارشناس جزئیات را تأیید می‌کند و پیش‌فاکتور نهایی برایتان می‌فرستد.</p></div>
-        <div class="step glass"><span class="n">قدم ۳</span><h3>برگزاری مراسم</h3><p>تیم ما از ساعتی پیش از شروع در محل حاضر است و تا پایان همراهتان می‌ماند.</p></div>
+        <div class="step glass"><span class="n" data-fa="قدم ۱">Step 1</span><h3 data-fa="انتخاب پکیج">Choose a package</h3><p data-fa="پکیج و خدمات تکمیلی را آنلاین انتخاب کنید یا با ما تماس بگیرید.">Choose a package and any extra services online, or give us a call.</p></div>
+        <div class="step glass"><span class="n" data-fa="قدم ۲">Step 2</span><h3 data-fa="هماهنگی با کارشناس">Speak with a coordinator</h3><p data-fa="کارشناس جزئیات را تأیید می‌کند و پیش‌فاکتور نهایی برایتان می‌فرستد.">Your coordinator confirms the details and sends the final quote.</p></div>
+        <div class="step glass"><span class="n" data-fa="قدم ۳">Step 3</span><h3 data-fa="برگزاری مراسم">The service</h3><p data-fa="تیم ما از ساعتی پیش از شروع در محل حاضر است و تا پایان همراهتان می‌ماند.">Our team arrives an hour early and stays with you until the end.</p></div>
       </div>
     </section>
 
     <section id="faq" aria-labelledby="fq">
-      <div class="sec-head"><div><span class="eyebrow">سؤالات متداول</span><h2 id="fq">پاسخ سؤال‌های رایج</h2></div></div>
+      <div class="sec-head"><div><span class="eyebrow" data-fa="سؤالات متداول">FAQ</span><h2 id="fq" data-fa="پاسخ سؤال‌های رایج">Frequently asked questions</h2></div></div>
       <div class="faq">
-        <details open><summary>برای همان روز هم می‌شود مراسم گرفت؟</summary><p>بله. در بیشتر مواقع، اگر تا ظهر تماس بگیرید، مراسم عصر همان روز قابل هماهنگی است.</p></details>
-        <details><summary>پرداخت چطور انجام می‌شود؟</summary><p>می‌توانید آنلاین از درگاه بانکی پرداخت کنید یا پس از تأیید پیش‌فاکتور، مبلغ را با کارت یا حواله بپردازید.</p></details>
-        <details><summary>آیا پکیج‌ها قابل تغییر هستند؟</summary><p>همه پکیج‌ها قابل شخصی‌سازی‌اند؛ هر خدمتی را حذف یا اضافه کنید، قیمت به همان نسبت تغییر می‌کند.</p></details>
-        <details><summary>در شهرهای دیگر هم خدمات دارید؟</summary><p>در حال حاضر خدمات کامل در تهران و کرج ارائه می‌شود.</p></details>
+        <details open><summary data-fa="برای همان روز هم می‌شود مراسم گرفت؟">Can you arrange a service for the same day?</summary><p data-fa="بله. در بیشتر مواقع، اگر تا ظهر تماس بگیرید، مراسم عصر همان روز قابل هماهنگی است.">Yes. In most cases, if you call before noon, we can arrange a service for that afternoon.</p></details>
+        <details><summary data-fa="پرداخت چطور انجام می‌شود؟">How do I pay?</summary><p data-fa="می‌توانید آنلاین از درگاه بانکی پرداخت کنید یا پس از تأیید پیش‌فاکتور، مبلغ را با کارت یا حواله بپردازید.">You can pay online, or by card or bank transfer once you have approved your quote.</p></details>
+        <details><summary data-fa="آیا پکیج‌ها قابل تغییر هستند؟">Can I customize a package?</summary><p data-fa="همه پکیج‌ها قابل شخصی‌سازی‌اند؛ هر خدمتی را حذف یا اضافه کنید، قیمت به همان نسبت تغییر می‌کند.">Yes. You can add or remove any service, and the price will be adjusted accordingly.</p></details>
+        <details><summary data-fa="در شهرهای دیگر هم خدمات دارید؟">Do you serve other cities?</summary><p data-fa="در حال حاضر خدمات کامل در تهران و کرج ارائه می‌شود.">Our full service is currently available in Tehran and Karaj.</p></details>
       </div>
     </section>
   </div>
@@ -359,60 +383,94 @@ footer{padding-block:2.5rem 3rem}
 <footer>
   <div class="wrap">
     <div class="foot glass">
-      <div><div class="logo" style="margin-bottom:.4rem">آرامِ یاد</div><p class="muted">همراه شما در روزهای سخت، با احترام و آرامش.</p></div>
+      <div><div class="logo" style="margin-bottom:.4rem" data-fa="آرامِ یاد">Aram-e Yad</div><p class="muted" data-fa="همراه شما در روزهای سخت، با احترام و آرامش.">With you through difficult days, with respect and care.</p></div>
       <div class="muted">
-        <div>تلفن: <span dir="ltr">۰۲۱-۸۸ ۰۰ ۱۲ ۳۴</span></div>
-        <div>پاسخ‌گویی: همه روزه، ۲۴ ساعته</div>
-        <div>تهران، خیابان ولیعصر</div>
+        <div><tr-text data-fa="تلفن:">Phone:</tr-text> <span dir="ltr" data-fa="۰۲۱-۸۸ ۰۰ ۱۲ ۳۴">+98 21 8800 1234</span></div>
+        <div data-fa="پاسخ‌گویی: همه روزه، ۲۴ ساعته">Open every day, 24 hours</div>
+        <div data-fa="تهران، خیابان ولیعصر">Valiasr Street, Tehran</div>
       </div>
     </div>
-    <p class="demo">نمونه طراحی رابط کاربری · نام، قیمت‌ها و اطلاعات نمونه هستند</p>
+    <p class="demo" data-fa="نمونه طراحی رابط کاربری · نام، قیمت‌ها و اطلاعات نمونه هستند">Interface design sample · Names, prices, and contact details are fictional</p>
   </div>
 </footer>
 
 <script>
+/* ---------- language: English text lives in the page, Persian in data-fa ---------- */
+const LANG_KEY = 'aram-lang', TITLES = {"en": "Aram-e Yad · Memorial services", "fa": "آرامِ یاد"};
+let lang = document.documentElement.lang === 'fa' ? 'fa' : 'en';
+const T = (en, fa) => (lang === 'fa' ? fa : en);
+const LANG_ATTRS = ['aria-label', 'placeholder', 'title', 'alt'];
+function applyText() {
+  document.documentElement.lang = lang; document.documentElement.dir = T('ltr', 'rtl'); document.title = TITLES[lang];
+  document.querySelectorAll('[data-fa]').forEach(el => { el._en ??= el.textContent; el.textContent = T(el._en, el.dataset.fa); });
+  LANG_ATTRS.forEach(a => document.querySelectorAll(`[data-fa-${a}]`).forEach(el => {
+    const k = '_en_' + a; el[k] ??= el.getAttribute(a); el.setAttribute(a, T(el[k], el.getAttribute('data-fa-' + a))); }));
+  const b = document.getElementById('langBtn'); b.textContent = T('فارسی', 'English'); b.lang = T('fa', 'en');
+}
+function switchLang() {
+  lang = T('fa', 'en');
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage blocked */ }
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+}
+
 (function(){
-  const fa = n => Number(n).toLocaleString('fa-IR');
-  const faDec = n => n.toLocaleString('fa-IR',{maximumFractionDigits:1});
+  const $ = id => document.getElementById(id);
+  const usd = n => '$' + Number(n).toLocaleString('en-US');
+  const toman = n => Number(n).toLocaleString('fa-IR', {maximumFractionDigits:1});
 
   // theme toggle
-  const root = document.documentElement, tb = document.getElementById('themeBtn');
+  const root = document.documentElement;
   try{ const t = localStorage.getItem('aramTheme'); if(t) root.setAttribute('data-theme',t); }catch(e){}
-  tb.addEventListener('click',()=>{
+  $('themeBtn').addEventListener('click',()=>{
     const cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light':'dark');
     const next = cur === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme',next);
     try{ localStorage.setItem('aramTheme',next); }catch(e){}
   });
 
-  // venue toggle
+  // prices follow the language: US dollars in English, toman in Persian
+  let venue = 'mosque';
+  function prices(){
+    document.querySelectorAll('.price').forEach(p=>{
+      p.innerHTML = T(usd(p.getAttribute('data-usd-'+venue)), toman(p.dataset[venue]) + ' <small>میلیون تومان</small>'); });
+    document.querySelectorAll('.addon .p').forEach(p=>{ p.textContent = T(usd(p.dataset.usd), toman(p.dataset.price) + ' میلیون تومان'); });
+    total();
+  }
   document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed', x===b));
-    const v = b.dataset.venue;
-    document.querySelectorAll('.price').forEach(p=>{ p.firstChild.nodeValue = fa(p.dataset[v]) + ' '; });
+    venue = b.dataset.venue; prices();
   }));
 
   // add-ons total
-  const list = document.getElementById('addonList'), tot = document.getElementById('addonTotal');
-  list.addEventListener('change',()=>{
-    let s = 0;
-    list.querySelectorAll('.addon').forEach(a=>{ if(a.querySelector('input').checked) s += parseFloat(a.querySelector('.p').dataset.price); });
-    tot.textContent = s ? faDec(s) + ' میلیون تومان' : '۰ تومان';
-  });
+  const list = $('addonList');
+  function total(){
+    let u = 0, m = 0;
+    list.querySelectorAll('.addon').forEach(a=>{ if(!a.querySelector('input').checked) return;
+      const d = a.querySelector('.p').dataset; u += Number(d.usd); m += Number(d.price); });
+    $('addonTotal').textContent = T(usd(u), m ? toman(m) + ' میلیون تومان' : '۰ تومان');
+  }
+  list.addEventListener('change',total);
 
   // quick form
-  document.getElementById('quickForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    document.getElementById('quickDone').style.display = 'block';
-  });
+  $('quickForm').addEventListener('submit',e=>{ e.preventDefault(); $('quickDone').style.display = 'block'; });
 
   // copy sample link
-  const cm = document.getElementById('copyMsg');
-  document.getElementById('copyBtn').addEventListener('click',()=>{
+  const cm = $('copyMsg');
+  $('copyBtn').addEventListener('click',()=>{
     const link = 'aram-yad.ir/e/rahimi';
-    if(navigator.clipboard){ navigator.clipboard.writeText(link).then(()=>cm.textContent='لینک کپی شد: '+link).catch(()=>cm.textContent=link); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(link).then(()=>cm.textContent=T('Link copied: ','لینک کپی شد: ')+link).catch(()=>cm.textContent=link); }
     else cm.textContent = link;
   });
+
+  /* a week from today, as people in each language write it */
+  const soon = locale => new Date(Date.now() + 7*864e5).toLocaleDateString(locale,{year:'numeric',month:'2-digit',day:'2-digit'});
+  const DATES = [soon('en-US'), soon('fa-IR-u-ca-persian')]; $('qDate').value = DATES[0];
+  function render(){
+    applyText(); prices(); cm.textContent = '';
+    if(DATES.includes($('qDate').value)) $('qDate').value = T(...DATES);
+  }
+  $('langBtn').addEventListener('click',()=>{ switchLang(); render(); });
+  render();
 })();
 </script>
 
