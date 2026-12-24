@@ -7,6 +7,10 @@ A calm, respectful website design for planning a memorial service. It opens in E
 ![Home page with the quick request form](docs/home.jpg)
 ![Service packages](docs/packages.jpg)
 
+## The business problem
+
+A family arranging a memorial has little time and little patience for a sales page. They need clear packages, one total, and a short form.
+
 ## What you can try
 
 - Compare packages for a mosque or a hall
@@ -14,6 +18,12 @@ A calm, respectful website design for planning a memorial service. It opens in E
 - Fill out the quick request form
 - Create an online announcement
 - Light and dark
+
+## Engineering notes
+
+- The estimate updates as services are added.
+- Colors meet AA contrast in light and dark, checked in the browser.
+- The quick form shows a confirmation and sends nothing.
 
 ## Built with
 
@@ -28,6 +38,10 @@ Open `index.html` in a browser, or serve the folder with any static server.
 ## Note
 
 This is an interactive front-end prototype. Names, prices, and contact details are sample data, and nothing is sent to a server.
+
+## License
+
+The code is available under the [MIT License](LICENSE). 
 
 ---
 
